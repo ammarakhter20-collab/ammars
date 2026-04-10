@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "CUST-FMS-FE-master/package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "build" }
+    },
+    {
+      "src": "BE-BackUpBeforeWholeIntegration/app.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/BE-BackUpBeforeWholeIntegration/app.js"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "/BE-BackUpBeforeWholeIntegration/app.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/CUST-FMS-FE-master/$1"
+    }
+  ]
+}
